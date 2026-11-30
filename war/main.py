@@ -110,14 +110,14 @@ def draw_init():
                 return False
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self):
-        pygame.sprite.Sprite.__init__(self)
+    def __init__(self, *groups):
+        pygame.sprite.Sprite.__init__(self, *groups)
         self.image = pygame.transform.scale(player_img, (50, 38))
         self.image.set_colorkey(BLACK)
         self.rect = self.image.get_rect()
         self.radius = 20
         # pygame.draw.circle(self.image, RED, self.rect.center, self.radius)
-        self.rect.centerx = WIDTH / 2
+        self.rect.centerx = WIDTH // 2
         self.rect.bottom = HEIGHT - 10
         self.speedx = 8
         self.health = 100
@@ -135,7 +135,7 @@ class Player(pygame.sprite.Sprite):
 
         if self.hidden and now - self.hide_time > 1000:
             self.hidden = False
-            self.rect.centerx = WIDTH / 2
+            self.rect.centerx = WIDTH // 2
             self.rect.bottom = HEIGHT - 10
 
         key_pressed = pygame.key.get_pressed()
@@ -168,7 +168,7 @@ class Player(pygame.sprite.Sprite):
     def hide(self):
         self.hidden = True
         self.hide_time = pygame.time.get_ticks()
-        self.rect.center = (WIDTH/2, HEIGHT+500)
+        self.rect.center = (WIDTH//2, HEIGHT+500)
 
     def gunup(self):
         self.gun += 1
