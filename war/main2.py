@@ -495,7 +495,7 @@ def start_new_game():
 # =========================
 # 五、碰撞處理
 # =========================
-# 把三種碰撞拆成不同函式，main() 就能保持簡短。
+# 把三種碰撞拆成不同函式，讓 main() 保持簡短。
 def handle_bullet_collisions(
     all_sprites, rocks, bullets, powers, score
 ):
@@ -582,8 +582,12 @@ def handle_power_collisions(player, powers):
             gun_sound.play()
 
 
+# =========================
+# 六、遊戲畫面繪製
+# =========================
 def draw_game(all_sprites, player, score):
     """依序繪製背景、遊戲物件、分數與玩家狀態。"""
+
     # 每一畫格都先清除舊畫面，避免上一畫格留下殘影
     screen.fill(BLACK)
     screen.blit(background_image, (0, 0))
@@ -594,20 +598,14 @@ def draw_game(all_sprites, player, score):
     # 分數、血條與生命是介面資訊，最後疊加在畫面上
     draw_text(screen, str(score), 18, WIDTH / 2, 10)
     draw_health(screen, player.health, 5, 15)
-    draw_lives(
-        screen,
-        player.lives,
-        player_mini_image,
-        WIDTH - 100,
-        15,
-    )
+    draw_lives(screen, player.lives, player_mini_image, WIDTH - 100, 15)
 
     # pygame 不會立即顯示每一步繪圖；全部完成後再更新一次
     pygame.display.update()
 
 
 # =========================
-# 六、主程式與遊戲迴圈
+# 七、主程式與遊戲迴圈
 # =========================
 def main():
     """啟動並管理太空生存戰的主遊戲迴圈。"""
