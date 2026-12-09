@@ -19,7 +19,7 @@ HEIGHT = 600
 # 玩家設定：每個數值都有名稱，避免直接把數字散落在類別中
 PLAYER_SPEED_X = 8
 PLAYER_RADIUS = 20
-PLAYER_MAX_HEALTH = 100
+PLAYER_MAX_HEALTH = 500
 PLAYER_LIVES = 3
 
 # Pygame 的 get_ticks() 單位是毫秒，所以 1000 代表 1 秒
